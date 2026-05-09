@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Grammar Test – KET for Schools (50 Qs)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(135deg, #e6f0ff 0%, #ffffff 100%);
+            color: #1e2f4d;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .container {
+            max-width: 960px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 40, 80, 0.15);
+            overflow: hidden;
+            border: 1px solid #d0e0f5;
+            margin: 20px 0;
+        }
+        .header {
+            background: linear-gradient(145deg, #0f3268 0%, #1a4580 100%);
+            color: white;
+            padding: 24px 36px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .timer-box {
+            background: #ffffff22;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            margin-top: 14px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border: 1px solid #ffffff55;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            padding: 32px 40px;
+            background: #fcfdff;
+        }
+        .instructions {
+            background: #eef3fd;
+            border-left: 6px solid #1e4b8c;
+            padding: 16px 22px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0b2b5e;
+            margin: 28px 0 18px;
+            border-bottom: 3px double #b0c8e8;
+            padding-bottom: 6px;
+        }
+        .question-block {
+            margin-bottom: 20px;
+            padding: 18px 20px;
+            background: #ffffff;
+            border: 1px solid #e0eaf9;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+        .question-block:hover {
+            box-shadow: 0 6px 16px rgba(20, 70, 140, 0.08);
+            border-color: #b8d0f5;
+        }
+        .q-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .q-num {
+            background: #d4e2fc;
+            color: #0b2b5e;
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            min-width: 36px;
+            text-align: center;
+        }
+        .options {
+            margin-left: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            align-items: center;
+        }
+        .options label {
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: #f5f9ff;
+            padding: 6px 16px;
+            border-radius: 30px;
+            transition: 0.15s;
+            border: 1px solid transparent;
+        }
+        .options label:hover {
+            background: #e4edff;
+            border-color: #90b4f0;
+        }
+        .options input[type="radio"] {
+            accent-color: #1e4b8c;
+            transform: scale(1.2);
+            margin-right: 4px;
+        }
+        .hint-area {
+            margin-top: 10px;
+            padding: 8px 14px;
+            background: #fff9e5;
+            border-left: 4px solid #f0b84c;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            color: #4a3b1c;
+            display: none;
+            font-style: italic;
+        }
+        .hint-btn {
+            margin-top: 8px;
+            background: none;
+            border: 1px solid #ccddfa;
+            color: #1e4b8c;
+            font-size: 0.85rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+            background: #f4f8ff;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .hint-btn:hover {
+            background: #dce8ff;
+            border-color: #1e4b8c;
+            color: #0a2a4e;
+        }
+        .passage-box {
+            background: #f9fcff;
+            border: 2px solid #c3d9f7;
+            padding: 18px 22px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #1a2a44;
+        }
+        .blank-num {
+            font-weight: bold;
+            color: #0b2b5e;
+            background: #e0eaf9;
+            padding: 1px 6px;
+            border-radius: 6px;
+            margin: 0 2px;
+        }
+        .cloze-q-group {
+            margin: 14px 0 6px 20px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cloze-q-group .q-label {
+            font-weight: 700;
+            color: #0b2b5e;
+            min-width: 36px;
+        }
+        .submit-section {
+            text-align: center;
+            margin: 34px 0 16px;
+        }
+        #submitBtn {
+            background: #0b2b5e;
+            color: white;
+            border: none;
+            padding: 14px 48px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 40px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(11, 43, 94, 0.25);
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        #submitBtn:hover:enabled {
+            background: #123a74;
+            box-shadow: 0 10px 22px rgba(11, 43, 94, 0.35);
+        }
+        #submitBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #8a9bb5;
+        }
+        .report-section {
+            display: none;
+            background: #f2f7ff;
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-top: 30px;
+            border: 2px solid #b8d0f0;
+        }
+        .report-section h2 {
+            color: #0b2b5e;
+            margin-bottom: 16px;
+        }
+        .download-btn {
+            background: #0b2b5e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 18px;
+            font-family: inherit;
+        }
+        .score-badge {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0b2b5e;
+            background: #d4e2fc;
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 40px;
+            margin-bottom: 14px;
+        }
+        @media (max-width: 600px) {
+            .content {
+                padding: 20px 18px;
+            }
+            .options {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Advanced Grammar Test</h1>
+            <div class="subtitle">Cambridge English: Key (KET) for Schools · A1–A2 Mastery (50 Questions)</div>
+            <div class="timer-box">⏳ <span id="timerDisplay">40:00</span></div>
+        </div>
+        <div class="content">
+            <div class="instructions">
+                📘 <strong>Instructions:</strong> You have <strong>40 minutes</strong> to answer 50 multiple‑choice grammar questions.
+                Click the <strong>🤖 AI Tutor Hint</strong> button next to any question for a quick grammar reminder – it will never give away the answer.
+                Submit before time runs out. A detailed report will be available immediately after submission.
+            </div>
+            <form id="grammarForm">
+            </form>
+            <div class="submit-section">
+                <button type="button" id="submitBtn">📝 Submit Answers</button>
+            </div>
+            <div id="reportPanel" class="report-section"></div>
+        </div>
+    </div>
+    <script>
+        (function() {
+            const questions = [
+                // Section A (1-10)
+                { id: 1, section: "A", text: "My father is _____ engineer.", options: ["a", "an", "the"],
+                    correct: 1,
+                    hint: "Remember: 'a' before consonant sounds, 'an' before vowel sounds. Listen to the first sound of the noun." },
+                { id: 2, section: "A", text: "They _____ a new car.", options: ["have got", "has got",
+                        "are having"
+                    ], correct: 0,
+                    hint: "With 'have got', the form depends on the subject: I/you/we/they use 'have got'." },
+                { id: 3, section: "A", text: "_____ a cat in the garden.", options: ["There is", "There are",
+                        "It is"
+                    ], correct: 0, hint: "We use 'There is' + singular noun; 'There are' + plural noun." },
+                { id: 4, section: "A", text: "The _____ toys are on the floor.", options: ["children", "childrens'",
+                        "children's"
+                    ], correct: 2,
+                    hint: "Irregular plural nouns (child → children) add 's for possessive." },
+                { id: 5, section: "A", text: "She enjoys _____ to music.", options: ["listen", "to listen",
+                        "listening"
+                    ], correct: 2, hint: "After 'enjoy', we always use the -ing form of the verb." },
+                { id: 6, section: "A", text: "He used a map _____ the way.", options: ["for find", "to find",
+                        "finding"
+                    ], correct: 1,
+                    hint: "To express the purpose of an action, we often use 'to + base verb'." },
+                { id: 7, section: "A", text: "I'm very proud _____ my sister.", options: ["of", "at", "in"],
+                    correct: 0,
+                    hint: "Some adjectives are followed by a specific preposition. Think of common pairs: interested ___, good ___, proud ___." },
+                { id: 8, section: "A", text: "The news was _____.", options: ["shocked", "shocking", "shock"],
+                    correct: 1,
+                    hint: "-ed adjectives describe feelings; -ing adjectives describe the thing that causes the feeling." },
+                { id: 9, section: "A", text: "The city centre is _____ than the suburbs.", options: ["busy",
+                        "busier", "more busy"
+                    ], correct: 1,
+                    hint: "For two-syllable adjectives ending in -y, change -y to -i and add -er for the comparative." },
+                { id: 10, section: "A", text: "I _____ a shower when the doorbell rang.", options: ["had",
+                        "was having", "have"
+                    ], correct: 1,
+                    hint: "When a longer past action is interrupted, we use past continuous for the longer action." },
+                // Section B (11-20) — underlines REMOVED from text
+                { id: 11, section: "B",
+                    text: "I saw a elephant at the zoo.",
+                    options: ["a", "at", "the", "zoo"], correct: 0,
+                    hint: "Check the article before 'elephant'. Does it start with a vowel sound?" },
+                { id: 12, section: "B", text: "He is a best student in the class.", options: ["a", "best",
+                        "the", "class"
+                    ], correct: 0,
+                    hint: "Superlatives like 'best' always need the definite article." },
+                { id: 13, section: "B", text: "My parents is at home now.", options: ["is", "at", "home",
+                    "now"], correct: 0,
+                    hint: "'Parents' is plural. Which form of 'be' agrees with a plural subject?" },
+                { id: 14, section: "B",
+                    text: "While I did my homework, my sister was watching TV.", options: ["did",
+                        "was watching", "TV", "homework"
+                    ], correct: 0,
+                    hint: "'While' often introduces a longer background action; use past continuous for that action." },
+                { id: 15, section: "B",
+                    text: "She was reading a book when her phone was ringing.", options: ["was reading",
+                        "when", "was ringing", "book"
+                    ], correct: 2,
+                    hint: "A short action (phone ringing) interrupting a longer one: use past simple for the short action." },
+                { id: 16, section: "B", text: "How many money do you have?", options: ["many", "money", "do",
+                        "have"
+                    ], correct: 0,
+                    hint: "'Money' is uncountable. Which question word do we use with uncountable nouns?" },
+                { id: 17, section: "B", text: "There is too much people in the park.", options: ["much",
+                        "people", "the", "park"
+                    ], correct: 0,
+                    hint: "'People' is countable. Use 'too many' for countable nouns." },
+                { id: 18, section: "B", text: "Does she can swim?", options: ["Does", "can", "swim", "she"],
+                    correct: 1,
+                    hint: "When using 'can', we don't need another auxiliary verb. Make the question with 'can' directly." },
+                { id: 19, section: "B", text: "This is John book on the table.", options: ["John", "book",
+                        "on", "table"
+                    ], correct: 0, hint: "To show possession with a name, add 's." },
+                { id: 20, section: "B", text: "I enjoy to play football with my friends.", options: ["to play",
+                        "football", "with", "friends"
+                    ], correct: 0, hint: "After 'enjoy', use the -ing form of the verb." },
+                // Section C (21-30)
+                { id: 21, section: "C", text: "Last Friday, my class went on ___ trip to a farm.", options: [
+                        "a", "an", "the"
+                    ], correct: 0,
+                    hint: "First mention of 'trip'; indefinite article. 'Trip' starts with a consonant sound." },
+                { id: 22, section: "C", text: "We ___ very excited because it was our first visit.", options: [
+                        "was", "were", "are"
+                    ], correct: 1, hint: "Subject 'We' + past tense of 'be'." },
+                { id: 23, section: "C", text: "While we ___ on the bus, our teacher told us...", options: [
+                        "sat", "were sitting", "sitting"
+                    ], correct: 1,
+                    hint: "'While' often takes past continuous for a background action." },
+                { id: 24, section: "C", text: "I was very ___ the farm animals.", options: ["interested in",
+                        "interesting in", "interested on"
+                    ], correct: 0,
+                    hint: "The adjective 'interested' is always followed by the preposition 'in'." },
+                { id: 25, section: "C", text: "We saw ___ horses.", options: ["any", "some", "a"], correct: 1,
+                    hint: "In positive statements we often use 'some' with plural countable nouns." },
+                { id: 26, section: "C", text: "There weren't ___ big animals like cows.", options: ["much",
+                        "many", "little"
+                    ], correct: 1,
+                    hint: "Negative sentence + countable noun → 'many'." },
+                { id: 27, section: "C", text: "... but there were ___ cute little goats.", options: ["few",
+                        "a few", "a little"
+                    ], correct: 1,
+                    hint: "Positive meaning (some goats): use 'a few' for countable. 'Few' means almost none." },
+                { id: 28, section: "C", text: "I was really ___ about the trip.", options: ["excited",
+                        "exciting", "excite"
+                    ], correct: 0, hint: "Use -ed to describe a person's feeling." },
+                { id: 29, section: "C", text: "I moved closer ___ a better photo.", options: ["to get",
+                        "for get", "getting"
+                    ], correct: 0,
+                    hint: "Use 'to + infinitive' to show the purpose of moving closer." },
+                { id: 30, section: "C", text: "It was much ___ than a normal school day.", options: ["better",
+                        "good", "best"
+                    ], correct: 0, hint: "Irregular comparative of 'good' is 'better'." },
+                // Section D (31-40)
+                { id: 31, section: "D", text: "A: ___ do you spell your name?<br>B: J‑A‑N‑E.", options: ["What",
+                        "How", "Who"
+                    ], correct: 1,
+                    hint: "We ask 'How' when we want the spelling or the way to do something." },
+                { id: 32, section: "D", text: "A: ___ is the party?<br>B: On Saturday.", options: ["When",
+                        "Where", "Who"
+                    ], correct: 0, hint: "The answer is a day → question word for time." },
+                { id: 33, section: "D", text: "A: ___ did you eat for breakfast?<br>B: Toast.", options: ["What",
+                        "How", "Why"
+                    ], correct: 0, hint: "To ask about a thing (food), use 'What'." },
+                { id: 34, section: "D", text: "A: When can I see you?<br>B: I will meet you ___ 5 o'clock.",
+                    options: ["at", "in", "on"], correct: 0,
+                    hint: "For exact times, we use the preposition 'at'." },
+                { id: 35, section: "D", text: "A: Where is my book?<br>B: It's ___ the shelf.", options: ["in",
+                        "on", "at"
+                    ], correct: 1, hint: "When something is on a surface, use 'on'." },
+                { id: 36, section: "D", text: "A: Do you like pizza?<br>B: Yes, I ___.", options: ["like", "do",
+                        "am"
+                    ], correct: 1,
+                    hint: "Short answer to a question with 'Do you ...?': 'Yes, I do.'" },
+                { id: 37, section: "D", text: "A: Did you see the film?<br>B: Yes, I ___.", options: ["did",
+                        "saw", "do"
+                    ], correct: 0,
+                    hint: "Short answer to 'Did you ...?': 'Yes, I did.'" },
+                { id: 38, section: "D", text: "A: This coat is too small.<br>B: You need a ___ one.", options: [
+                        "big", "bigger", "biggest"
+                    ], correct: 1,
+                    hint: "Comparing two coats: use the comparative form of 'big'." },
+                { id: 39, section: "D", text: "A: Is she your sister?<br>B: Yes, she ___.", options: ["is",
+                        "does", "has"
+                    ], correct: 0, hint: "Short answer with 'be': 'Yes, she is.'" },
+                { id: 40, section: "D", text: "A: Are they your friends?<br>B: Yes, they ___.", options: ["are",
+                        "is", "do"
+                    ], correct: 0, hint: "'They' + present of 'be' → 'are'." },
+                // Section E – Passage 1 (41-45)
+                { id: 41, section: "E", passageGroup: 1, correct: 0, options: ["at", "in", "on"],
+                    hint: "Use 'at' for clock times." },
+                { id: 42, section: "E", passageGroup: 1, correct: 1, options: ["have", "had", "has"],
+                    hint: "The story is in the past. Use the past tense of 'have' with 'she'." },
+                { id: 43, section: "E", passageGroup: 1, correct: 0, options: ["was", "were", "are"],
+                    hint: "Subject is 'the bus' (singular). Past tense of 'be' is needed." },
+                { id: 44, section: "E", passageGroup: 1, correct: 0, options: ["about", "for", "to"],
+                    hint: "The phrase is 'talk about something'." },
+                { id: 45, section: "E", passageGroup: 1, correct: 1, options: ["kind", "kinder", "more kind"],
+                    hint: "A comparative adjective is needed. 'Kind' → 'kinder'." },
+                // Section E – Passage 2 (46-50)
+                { id: 46, section: "E", passageGroup: 2, correct: 0, options: ["were", "was", "are"],
+                    hint: "'Many students' is plural → use 'there were'." },
+                { id: 47, section: "E", passageGroup: 2, correct: 0, options: ["to find", "finding", "find"],
+                    hint: "After 'wanted', use 'to + infinitive' to express purpose." },
+                { id: 48, section: "E", passageGroup: 2, correct: 0, options: ["to", "for", "of"],
+                    hint: "Structure: 'too + adjective + to + infinitive'." },
+                { id: 49, section: "E", passageGroup: 2, correct: 0, options: ["to take", "taking", "take"],
+                    hint: "After 'forgot', use 'to + infinitive' when an action was forgotten." },
+                { id: 50, section: "E", passageGroup: 2, correct: 0, options: ["more", "most", "very"],
+                    hint: "To compare two things, use 'more' with 'fun'." }
+            ];
+
+            const passageTexts = {
+                1: "Yesterday, Emma woke up <span class='blank-num'>(41)</span> 7 a.m. She <span class='blank-num'>(42)</span> breakfast quickly because she was late. She ran to the bus stop, but the bus <span class='blank-num'>(43)</span> full. So she walked to school. On the way, she met her friend Jack. They were talking <span class='blank-num'>(44)</span> the new film when it started to rain. They arrived at school very wet, but the teacher was <span class='blank-num'>(45)</span> than they expected and gave them a towel.",
+                2: "After school, Emma and Jack went to the library. There <span class='blank-num'>(46)</span> many students. They wanted <span class='blank-num'>(47)</span> a book about animals. Jack found a big book, but it was too heavy <span class='blank-num'>(48)</span> carry. Emma borrowed a dictionary, but she forgot <span class='blank-num'>(49)</span> it home. Later, they decided to go to the park and played football. It was much <span class='blank-num'>(50)</span> fun than staying at home."
+            };
+
+            const topicMap = {
+                1: "Articles",
+                11: "Articles",
+                12: "Articles",
+                21: "Articles",
+                2: "Have got",
+                3: "There is/There are",
+                4: "Possessive 's",
+                19: "Possessive 's",
+                5: "Verb patterns (-ing)",
+                20: "Verb patterns (-ing)",
+                6: "Verb patterns (infinitive)",
+                29: "Verb patterns (infinitive)",
+                7: "Adjective + preposition",
+                24: "Adjective + preposition",
+                44: "Adjective + preposition",
+                8: "-ed/-ing adjectives",
+                28: "-ed/-ing adjectives",
+                9: "Comparative adjectives",
+                30: "Comparative adjectives",
+                38: "Comparative adjectives",
+                45: "Comparative adjectives",
+                50: "Comparative adjectives",
+                10: "Past continuous vs simple",
+                14: "Past continuous vs simple",
+                15: "Past continuous vs simple",
+                23: "Past continuous vs simple",
+                16: "Countable/uncountable (much/many)",
+                17: "Countable/uncountable",
+                26: "Countable/uncountable",
+                25: "Quantifiers (some/any)",
+                27: "Quantifiers (few/a few)",
+                18: "Question forms",
+                31: "Question forms",
+                32: "Question forms",
+                33: "Question forms",
+                13: "Subject-verb agreement (be)",
+                22: "Subject-verb agreement (be)",
+                39: "Short answers (be)",
+                40: "Short answers (be)",
+                43: "Subject-verb agreement (be)",
+                46: "There is/are (past)",
+                34: "Prepositions of time",
+                35: "Prepositions of place",
+                41: "Prepositions of time",
+                36: "Short answers (do/did)",
+                37: "Short answers (do/did)",
+                42: "Past simple",
+                47: "Infinitive of purpose",
+                48: "too + adjective + to-infinitive",
+                49: "Verb patterns (forget to)"
+            };
+
+            const form = document.getElementById('grammarForm');
+            let currentSection = '';
+            let currentPassageGroup = 0;
+
+            questions.forEach((q) => {
+                if (q.section === 'E') {
+                    if (q.passageGroup !== currentPassageGroup) {
+                        currentPassageGroup = q.passageGroup;
+                        const passageDiv = document.createElement('div');
+                        passageDiv.className = 'passage-box';
+                        passageDiv.innerHTML = passageTexts[q.passageGroup];
+                        form.appendChild(passageDiv);
+                    }
+                    const qGroup = document.createElement('div');
+                    qGroup.className = 'cloze-q-group';
+                    const qLabel = document.createElement('span');
+                    qLabel.className = 'q-label';
+                    qLabel.textContent = `(${q.id})`;
+                    qGroup.appendChild(qLabel);
+                    const groupName = `q${q.id}`;
+                    q.options.forEach((opt, optIdx) => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio';
+                        radio.name = groupName;
+                        radio.value = optIdx;
+                        label.appendChild(radio);
+                        label.appendChild(document.createTextNode(` ${opt}`));
+                        qGroup.appendChild(label);
+                    });
+                    const hintBtn = document.createElement('button');
+                    hintBtn.type = 'button';
+                    hintBtn.className = 'hint-btn';
+                    hintBtn.innerHTML = '🤖 AI Tutor Hint';
+                    hintBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const hintDiv = qGroup.querySelector('.hint-area');
+                        hintDiv.style.display = hintDiv.style.display === 'block' ? 'none' :
+                            'block';
+                    });
+                    qGroup.appendChild(hintBtn);
+                    const hintDiv = document.createElement('div');
+                    hintDiv.className = 'hint-area';
+                    hintDiv.textContent = `💡 ${q.hint}`;
+                    qGroup.appendChild(hintDiv);
+                    form.appendChild(qGroup);
+                    return;
+                }
+
+                if (q.section !== currentSection) {
+                    currentSection = q.section;
+                    const secTitle = document.createElement('div');
+                    secTitle.className = 'section-title';
+                    if (currentSection === 'A') secTitle.textContent =
+                        'Section A – Sentence Completion';
+                    else if (currentSection === 'B') secTitle.textContent =
+                        'Section B – Error Identification';
+                    else if (currentSection === 'C') secTitle.textContent =
+                        'Section C – Multiple‑choice Cloze';
+                    else if (currentSection === 'D') secTitle.textContent =
+                        'Section D – Mini‑dialogue Completion';
+                    form.appendChild(secTitle);
+                }
+
+                const block = document.createElement('div');
+                block.className = 'question-block';
+                const qText = document.createElement('div');
+                qText.className = 'q-text';
+                qText.innerHTML = `<span class="q-num">${q.id}</span> ${q.text}`;
+                block.appendChild(qText);
+                const optsDiv = document.createElement('div');
+                optsDiv.className = 'options';
+                const groupName = `q${q.id}`;
+                q.options.forEach((opt, optIdx) => {
+                    const label = document.createElement('label');
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = groupName;
+                    radio.value = optIdx;
+                    label.appendChild(radio);
+                    label.appendChild(document.createTextNode(` ${opt}`));
+                    optsDiv.appendChild(label);
+                });
+                block.appendChild(optsDiv);
+                const hintBtn = document.createElement('button');
+                hintBtn.type = 'button';
+                hintBtn.className = 'hint-btn';
+                hintBtn.innerHTML = '🤖 AI Tutor Hint';
+                hintBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const hintDiv = block.querySelector('.hint-area');
+                    hintDiv.style.display = hintDiv.style.display === 'block' ? 'none' : 'block';
+                });
+                block.appendChild(hintBtn);
+                const hintDiv = document.createElement('div');
+                hintDiv.className = 'hint-area';
+                hintDiv.textContent = `💡 ${q.hint}`;
+                block.appendChild(hintDiv);
+                form.appendChild(block);
+            });
+
+            const sectionETitle = document.createElement('div');
+            sectionETitle.className = 'section-title';
+            sectionETitle.textContent = 'Section E – Passage‑based Cloze Test';
+            form.insertBefore(sectionETitle, form.querySelector('.passage-box'));
+
+            const totalTime = 40 * 60;
+            let timeLeft = totalTime;
+            const timerDisplay = document.getElementById('timerDisplay');
+            let timerInterval;
+            let examEnded = false;
+
+            function updateTimerDisplay() {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                timerDisplay.textContent =
+                    `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    if (!examEnded) {
+                        examEnded = true;
+                        autoSubmit();
+                    }
+                }
+            }
+
+            function startTimer() {
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+
+            function autoSubmit() {
+                alert('⏰ Time is up! Your answers will be submitted automatically.');
+                document.getElementById('submitBtn').click();
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const reportPanel = document.getElementById('reportPanel');
+
+            submitBtn.addEventListener('click', () => {
+                if (examEnded) return;
+                examEnded = true;
+                clearInterval(timerInterval);
+                submitBtn.disabled = true;
+                submitBtn.textContent = '✅ Submitted';
+
+                const userAnswers = {};
+                questions.forEach(q => {
+                    const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                    userAnswers[q.id] = selected ? parseInt(selected.value) : null;
+                });
+
+                let totalCorrect = 0;
+                const itemResults = [];
+                const sectionScores = { A: { correct: 0, total: 0 }, B: { correct: 0, total: 0 }, C: { correct: 0,
+                        total: 0 }, D: { correct: 0, total: 0 }, E: { correct: 0, total: 0 } };
+                const topicStats = {};
+
+                questions.forEach(q => {
+                    const isCorrect = (userAnswers[q.id] === q.correct);
+                    if (isCorrect) totalCorrect++;
+                    itemResults.push({
+                        id: q.id,
+                        section: q.section,
+                        userAnswer: userAnswers[q.id],
+                        correctAnswer: q.correct,
+                        isCorrect,
+                        options: q.options,
+                        text: q.text || `(Cloze blank ${q.id})`
+                    });
+                    sectionScores[q.section].total++;
+                    if (isCorrect) sectionScores[q.section].correct++;
+                    const topic = topicMap[q.id] || "Other";
+                    if (!topicStats[topic]) topicStats[topic] = { correct: 0, total: 0 };
+                    topicStats[topic].total++;
+                    if (isCorrect) topicStats[topic].correct++;
+                });
+
+                const strengths = [];
+                const weaknesses = [];
+                for (const [topic, stats] of Object.entries(topicStats)) {
+                    const pct = (stats.correct / stats.total) * 100;
+                    if (pct >= 75) strengths.push(topic);
+                    else if (pct < 50) weaknesses.push(topic);
+                }
+
+                function generateRoadmap(weakTopics) {
+                    if (weakTopics.length === 0) {
+                        return "Great job! You have a solid foundation. Over the next two weeks, revise any A2 grammar points you feel less confident about and practise with sample KET papers.";
+                    }
+                    let roadmap = `<strong>📅 Two-Week Study Roadmap</strong><br><br>`;
+                    roadmap += `<u>Week 1 – Focus on problem areas:</u><br>`;
+                    roadmap += `Review the following British Council A1–A2 grammar lessons: <br>`;
+                    weakTopics.forEach(t => { roadmap += `• <strong>${t}</strong><br>`; });
+                    roadmap +=
+                        `Practise with online exercises (grammar test sections) and note down common mistakes.<br><br>`;
+                    roadmap += `<u>Week 2 – Consolidation & mixed practice:</u><br>`;
+                    roadmap +=
+                        `- Take a full KET practice test (Reading & Writing parts) under timed conditions.<br>`;
+                    roadmap +=
+                        `- Focus on question types you found difficult. Use the “test-teach-test” method.<br>`;
+                    roadmap +=
+                        `- Create flashcards for tricky prepositions and verb patterns.<br>`;
+                    roadmap +=
+                        `- Review the hints from this test and re‑attempt similar exercises.<br>`;
+                    roadmap +=
+                        `- Aim for at least 30 minutes of focused grammar practice each day.<br>`;
+                    return roadmap;
+                }
+                const roadmapHTML = generateRoadmap(weaknesses);
+
+                let reportHTML = `<h2>📊 Grammar Test Report</h2>`;
+                reportHTML +=
+                    `<div class="score-badge">Score: ${totalCorrect} / 50 (${Math.round(totalCorrect/50*100)}%)</div>`;
+                reportHTML += `<h3>Section‑wise Performance</h3><ul>`;
+                for (let sec of ['A', 'B', 'C', 'D', 'E']) {
+                    const s = sectionScores[sec];
+                    reportHTML +=
+                        `<li><strong>Section ${sec}</strong>: ${s.correct}/${s.total} correct</li>`;
+                }
+                reportHTML += `</ul>`;
+                reportHTML +=
+                    `<h3>✅ Strengths</h3><p>${strengths.length ? strengths.join(', ') : 'None identified strongly yet.'}</p>`;
+                reportHTML +=
+                    `<h3>⚠️ Areas for Improvement</h3><p>${weaknesses.length ? weaknesses.join(', ') : 'All topics at pass level or above.'}</p>`;
+                reportHTML += `<h3>📋 Item‑wise Analysis (Correct/Incorrect)</h3>`;
+                reportHTML +=
+                    `<table style="width:100%; border-collapse:collapse; background:#fff; border:1px solid #b0c8e8;"><tr style="background:#dce8ff;"><th>#</th><th>Section</th><th>Your Answer</th><th>Correct</th><th>Result</th></tr>`;
+                itemResults.forEach(r => {
+                    const userAns = r.userAnswer !== null ? r.options[r.userAnswer] : '—';
+                    const correctAns = r.options[r.correct];
+                    const icon = r.isCorrect ? '✔️' : '❌';
+                    reportHTML +=
+                        `<tr style="border-bottom:1px solid #ddd;"><td>${r.id}</td><td>${r.section}</td><td>${userAns}</td><td>${correctAns}</td><td>${icon}</td></tr>`;
+                });
+                reportHTML += `</table>`;
+                reportHTML += `<h3>🗺️ ${roadmapHTML}</h3>`;
+                reportHTML +=
+                `<p><em>Keep practising! Use the grammar hints from this test as a quick reference.</em></p>`;
+
+                reportPanel.innerHTML = reportHTML;
+                reportPanel.style.display = 'block';
+
+                if (!document.getElementById('downloadWordBtn')) {
+                    const downloadBtn = document.createElement('button');
+                    downloadBtn.id = 'downloadWordBtn';
+                    downloadBtn.className = 'download-btn';
+                    downloadBtn.textContent = '📥 Download Report (Word .doc)';
+                    downloadBtn.addEventListener('click', () => downloadWordReport(reportHTML));
+                    reportPanel.appendChild(downloadBtn);
+                }
+                reportPanel.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            function downloadWordReport(htmlContent) {
+                const fullHTML =
+                    `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Grammar Test Report</title>
+<style> body { font-family: 'Times New Roman', serif; margin:40px; color:#1e2f4d; } h2{color:#0b2b5e;} table{border-collapse:collapse;width:100%;} th,td{border:1px solid #999;padding:6px;text-align:center;} th{background:#dce8ff;} .score-badge{font-size:1.8rem;font-weight:bold;background:#d4e2fc;display:inline-block;padding:8px 24px;border-radius:30px;}</style></head><body>${htmlContent}</body></html>`;
+                const blob = new Blob([fullHTML], { type: 'application/msword' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Grammar_Test_Report.doc';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            startTimer();
+            updateTimerDisplay();
+        })();
+    </script>
+</body>
+</html>
